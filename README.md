@@ -2,6 +2,8 @@
 
 一个人从零写完的**纯前端 AI 对话应用**，46 个迭代版本，单个 HTML 文件，零构建、零依赖、双击即开。
 
+> 🌐 在线 Demo：https://kaslanaraidenzaychik.github.io/ai-companion/
+
 ![主界面](screenshots/02-chat.png)
 
 ## 项目概况
