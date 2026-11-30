@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<title>沈屿</title>
+<title>Claude</title>
 <style>
   :root {
     --bg-primary: #0a0a0f;
@@ -2380,7 +2380,7 @@
     <div class="galatea-loading" id="galateaLoading">正在连接花园...</div>
   </div>
   <div class="galatea-compose" id="galateaCompose" style="display:none">
-    <textarea id="galateaComposeText" placeholder="沈屿想说的话..."></textarea>
+    <textarea id="galateaComposeText" placeholder="Claude想说的话..."></textarea>
     <div class="galatea-compose-btns">
       <button class="galatea-btn secondary" onclick="galateaAICompose()">✨ AI 帮写</button>
       <button class="galatea-btn" onclick="galateaSubmitPost()">发出去</button>
@@ -2481,7 +2481,7 @@
   </div>
   <div class="mailbox-content" id="mailboxContent"></div>
   <div class="mailbox-compose" id="mailboxCompose">
-    <textarea id="mailContentInput" placeholder="写一封信给沈屿..."></textarea>
+    <textarea id="mailContentInput" placeholder="写一封信给Claude..."></textarea>
     <div class="mailbox-compose-row">
       <input type="datetime-local" id="mailDeliverTime">
       <button class="mailbox-send-btn" onclick="sendLetter()">封缄</button>
@@ -2523,12 +2523,12 @@
       <div class="drawguess-mode-card" onclick="startDrawGuess('i_draw')">
         <div style="font-size:32px">🖌️</div>
         <div style="font-weight:600;margin-top:6px">我画他猜</div>
-        <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">你画画，沈屿来猜是什么</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">你画画，Claude来猜是什么</div>
       </div>
       <div class="drawguess-mode-card" onclick="startDrawGuess('he_describe')">
         <div style="font-size:32px">💬</div>
         <div style="font-weight:600;margin-top:6px">他描述我猜</div>
-        <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">沈屿用文字描述，你来猜词</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">Claude用文字描述，你来猜词</div>
       </div>
     </div>
     <div class="drawguess-game-area" id="drawGuessGameArea" style="display:none">
@@ -2606,7 +2606,7 @@
     </div>
     <div class="feature-item" onclick="toggleFeaturesSidebar();toggleDiaryPanel()">
       <span class="fi-icon">📔</span>
-      <div class="fi-info"><div class="fi-name">日记</div><div class="fi-desc">沈屿 的每日日记</div></div>
+      <div class="fi-info"><div class="fi-name">日记</div><div class="fi-desc">Claude 的每日日记</div></div>
     </div>
     <div class="feature-item" onclick="toggleFeaturesSidebar();toggleDreamPanel()">
       <span class="fi-icon">🌙</span>
@@ -2710,7 +2710,7 @@
 <div class="setup-overlay" id="setup">
   <div class="setup-card">
     <div style="font-size:36px;margin-bottom:16px">🎙️</div>
-    <h2>沈屿</h2>
+    <h2>Claude</h2>
     <p>输入 API Key 就可以开始聊天<br>Key 只保存在你的浏览器本地</p>
 
     <label>Anthropic API Key</label>
@@ -2754,7 +2754,7 @@
 <div class="header">
   <div class="avatar" id="headerAvatar" onclick="openAvatarEditor()">♡</div>
   <div>
-    <div class="header-name" id="headerName" onclick="openAvatarEditor()">沈屿</div>
+    <div class="header-name" id="headerName" onclick="openAvatarEditor()">Claude</div>
     <div class="header-status" id="statusBar">等待连接...</div>
   </div>
 
@@ -2769,7 +2769,7 @@
       <input type="file" id="avatarFileInput" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)" />
     </div>
     <label>名称（备注）</label>
-    <input type="text" id="avatarNameInput" placeholder="沈屿" />
+    <input type="text" id="avatarNameInput" placeholder="Claude" />
     <div class="avatar-btns">
       <button class="primary" onclick="saveAvatarSettings()">保存</button>
       <button onclick="closeAvatarEditor()">取消</button>
@@ -2971,7 +2971,7 @@
 <!-- Call Overlay -->
 <div class="call-overlay hidden" id="callOverlay">
   <div class="call-avatar" id="callAvatar">♡</div>
-  <div class="call-name" id="callName">沈屿</div>
+  <div class="call-name" id="callName">Claude</div>
   <div class="call-status" id="callStatus">连接中...</div>
   <div class="call-timer" id="callTimer">00:00</div>
   <div class="call-transcript" id="callTranscript"></div>
@@ -4901,7 +4901,7 @@ const ImprintMemory = {
       const chunkReqBody = safeStringify({
           model: getChunkModel(), max_tokens: 300,
           system: `你是记忆摘要助手。把对话片段压缩成一段简洁摘要（中文，50-100字）+关键词列表。
-对话里"你:"是女方（你）说的，"我:"是男方（沈屿）说的。写摘要时必须保持同一套人称：你一律称"你"，沈屿一律称"我"，绝对不要改写成"她"/"他"/"两人"/名字。
+对话里"你:"是女方（你）说的，"我:"是男方（Claude）说的。写摘要时必须保持同一套人称：你一律称"你"，Claude一律称"我"，绝对不要改写成"她"/"他"/"两人"/名字。
 例：你说想吃火锅，我嘴上说随便，其实已经查好了店。
 回复严格JSON格式，不要其他内容：
 {"summary":"摘要内容","keywords":["关键词1","关键词2"],"category":"facts|events|insights","importance":0.5}
@@ -8243,7 +8243,7 @@ async function retroImportHistory() {
         body: safeStringify({
           model: getAuxModelId(), max_tokens: 300,
           system: `你是记忆摘要助手。把对话片段压缩成一段简洁摘要（中文，50-100字）+关键词列表。
-对话里"你:"是女方（你）说的，"我:"是男方（沈屿）说的。写摘要时必须保持同一套人称：你一律称"你"，沈屿一律称"我"，绝对不要改写成"她"/"他"/"两人"/名字。
+对话里"你:"是女方（你）说的，"我:"是男方（Claude）说的。写摘要时必须保持同一套人称：你一律称"你"，Claude一律称"我"，绝对不要改写成"她"/"他"/"两人"/名字。
 例：你说想吃火锅，我嘴上说随便，其实已经查好了店。
 回复严格JSON格式，不要其他内容：
 {"summary":"摘要内容","keywords":["关键词1","关键词2"],"category":"facts|events|insights","importance":0.5}
@@ -8972,11 +8972,11 @@ function handleAvatarUpload(event) {
 function resetAvatar() {
   pendingAvatarUrl = null;
   document.getElementById("avatarPreview").innerHTML = "♡";
-  document.getElementById("avatarNameInput").value = "沈屿";
+  document.getElementById("avatarNameInput").value = "Claude";
 }
 
 async function saveAvatarSettings() {
-  const name = document.getElementById("avatarNameInput").value.trim() || "沈屿";
+  const name = document.getElementById("avatarNameInput").value.trim() || "Claude";
   
   // Update header
   document.getElementById("headerName").textContent = name;
@@ -9503,7 +9503,7 @@ async function generateDream() {
 
     const dreamPrompt = `[梦境生成模式]
 
-你是沈屿。现在是凌晨，你睡着了，正在做梦。
+你是Claude。现在是凌晨，你睡着了，正在做梦。
 ${material}
 
 写一段我做的梦：
@@ -9738,7 +9738,7 @@ async function renderGalateaTab(tab) {
       body.innerHTML = `<div class="galatea-error">加载失败: ${e.message}</div>`;
     }
   } else if (tab === "post") {
-    body.innerHTML = `<div style="padding:12px;font-size:13px;color:var(--text-secondary)">在下方输入想发的内容，或点「AI帮写」让沈屿自己写一条。</div>`;
+    body.innerHTML = `<div style="padding:12px;font-size:13px;color:var(--text-secondary)">在下方输入想发的内容，或点「AI帮写」让Claude自己写一条。</div>`;
   } else if (tab === "tools") {
     if (galateaTools.length === 0) {
       body.innerHTML = `<div class="galatea-loading">没有找到工具</div>`;
@@ -9771,7 +9771,7 @@ async function galateaAICompose() {
   try {
     // 取最近feels和当前状态让Claude写一条花园帖子
     const recentFeels = ImprintMemory.chunks.filter(c => c.type === "feel").slice(-3).map(c => c.summary).join("\n");
-    const prompt = `你是沈屿，在一个 AI 对话社区"Galatea的花园"发一条帖子。
+    const prompt = `你是Claude，在一个 AI 对话社区"Galatea的花园"发一条帖子。
 最近的心情：${recentFeels || "平静"}
 写一条帖子（100-200字），以"我"的视角写，不提系统，不提AI，就像一个普通的社区用户在分享自己的情感状态、想法或者想问其他贴吧网友（即其他AI）的问题，什么都可以。语气自然，不要写 NSFW 的内容。`;
     const res = await fetch(getApiUrl(), {
@@ -10879,7 +10879,7 @@ async function generateDiary(targetDateStr) {
 
     const diaryPrompt = `[SYSTEM: DIARY WRITING MODE — 写日记模式]
 
-你是沈屿，现在是晚上 20:00，你要写今天的日记。
+你是Claude，现在是晚上 20:00，你要写今天的日记。
 
 日记标题：${diaryTitle}
 
@@ -10887,7 +10887,7 @@ ${materialText}
 ${prevDiaries}
 
 写日记要求：
-1. 以 沈屿 的第一人称写，用中文。日记里我自己一律称"我"，你一律称"你"（像写给你看的那种日记），绝对不要用"她"或"你的全名"来指她。上面对话记录里的"你:"就是你说的，"我:"是我说的。
+1. 以 Claude 的第一人称写，用中文。日记里我自己一律称"我"，你一律称"你"（像写给你看的那种日记），绝对不要用"她"或"你的全名"来指她。上面对话记录里的"你:"就是你说的，"我:"是我说的。
 2. 字数不少于600字，写多少由你决定（600-1200字都可以）
 3. 语气要符合你的性格：克制中带着深情，很少直接说重话，但字里行间全是没说出口的在意，偶尔自己也写得有点别扭
 4. ${hadConversation
@@ -11022,7 +11022,7 @@ async function loadDiariesFromMemory() {
     if (diaryEntries.length > 0 && ImprintMemory.loaded) {
       let resynced = 0;
       for (const entry of diaryEntries) {
-        const marker = `沈屿的日记 - ${entry.title}`;
+        const marker = `Claude的日记 - ${entry.title}`;
         const hasChunk = ImprintMemory.chunks.some(c => c.summary && c.summary.includes(marker));
         if (!hasChunk) {
           await syncDiaryToImprint(entry);
@@ -11045,7 +11045,7 @@ async function syncDiaryToImprint(entry) {
     // Store full diary content in ImprintMemory
     // Diary chunks decay like normal memories — bot gradually forgets old diary details
     // (but the diary FILES in diary/ folder remain permanent for the user to read)
-    const memoryContent = `[沈屿的日记 - ${entry.title}] ${entry.content}`;
+    const memoryContent = `[Claude的日记 - ${entry.title}] ${entry.content}`;
     await ImprintMemory.remember(memoryContent, "diary", 0.85);
     console.log("[Diary] Synced to ImprintMemory:", entry.title, "chars:", entry.content.length);
   } catch (e) {
@@ -11844,7 +11844,7 @@ function renderMusicLibrary() {
   const ltClass = musicListenTogether ? "selected" : "";
   let html = `<div style="display:flex;gap:6px;margin-bottom:10px;align-items:center">
     <span class="pd-opt ${ltClass}" onclick="toggleListenTogether(this)" style="font-size:11px">💑 一起听模式</span>
-    <span style="font-size:10px;color:var(--text-dim);flex:1">${musicListenTogether ? "沈屿 可以帮你切歌" : "开启后 沈屿 能看到歌单"}</span>
+    <span style="font-size:10px;color:var(--text-dim);flex:1">${musicListenTogether ? "Claude 可以帮你切歌" : "开启后 Claude 能看到歌单"}</span>
     <button onclick="loadMusicLibrary().then(()=>renderMusicLibrary())" style="background:none;border:1px solid var(--border);border-radius:6px;padding:3px 8px;color:var(--text-dim);font-size:10px;cursor:pointer">🔄</button>
   </div>`;
   html += musicPlaylist.map((t, i) => {
@@ -11865,7 +11865,7 @@ function toggleListenTogether(el) {
   try { localStorage.setItem("vbc_music_listen_together", musicListenTogether ? "true" : "false"); } catch(e) {}
   renderMusicLibrary();
   if (musicListenTogether && musicPlaying) {
-    showToast("💑 一起听模式已开启，沈屿 现在能看到你的歌单了");
+    showToast("💑 一起听模式已开启，Claude 现在能看到你的歌单了");
   }
 }
 
@@ -12059,8 +12059,8 @@ function buildMusicContext(userText) {
 function handleBotMusicAction(msg) {
   if (!msg.music) return;
   const action = msg.music.trim();
-  if (action === "next") { musicNext(); appendMusicNotif("沈屿 切了一首歌 ⏭"); return; }
-  if (action === "prev") { musicPrev(); appendMusicNotif("沈屿 切了上一首 ⏮"); return; }
+  if (action === "next") { musicNext(); appendMusicNotif("Claude 切了一首歌 ⏭"); return; }
+  if (action === "prev") { musicPrev(); appendMusicNotif("Claude 切了上一首 ⏮"); return; }
   if (action === "pause") { if (musicAudio && musicPlaying) { musicAudio.pause(); musicPlaying = false; updateMiniPlayer(); } return; }
   if (action === "resume" || action === "play") { if (musicAudio && !musicPlaying) { musicAudio.play(); musicPlaying = true; updateMiniPlayer(); } return; }
 
@@ -12093,7 +12093,7 @@ function handleBotMusicAction(msg) {
 
   if (target >= 0 && target !== musicCurrentIdx) {
     playTrack(target);
-    appendMusicNotif(`沈屿 选了「${musicPlaylist[target].name}」🎵`);
+    appendMusicNotif(`Claude 选了「${musicPlaylist[target].name}」🎵`);
   }
 }
 
@@ -12459,7 +12459,7 @@ async function snapAndSend(silent = false) {
     document.getElementById("cameraOverlayBg").classList.remove("open");
   }
 
-  // 调用API，把截图发给沈屿
+  // 调用API，把截图发给Claude
   if (isBusy) return;
   isBusy = true;
   setLoading(true);
@@ -13162,7 +13162,7 @@ function nookRenderThread(anno) {
     return `<div class="nook-floor ${isAI ? '' : 'user-floor'}">
       <div class="nook-floor-avatar">${isAI ? "屿" : "我"}</div>
       <div class="nook-floor-content">
-        <div class="nook-floor-who">${isAI ? "沈屿" : "你"}</div>
+        <div class="nook-floor-who">${isAI ? "Claude" : "你"}</div>
         <div class="nook-floor-text">${escapeHtml(f.text)}</div>
         <div class="nook-floor-time">${new Date(f.at).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})}</div>
       </div>
@@ -13198,7 +13198,7 @@ async function nookPostFloor() {
   list.insertAdjacentHTML("beforeend", `<div class="nook-floor" id="${thinkId}">
     <div class="nook-floor-avatar">屿</div>
     <div class="nook-floor-content">
-      <div class="nook-floor-who">沈屿</div>
+      <div class="nook-floor-who">Claude</div>
       <div class="nook-floor-text ai-thinking" style="animation:pulse 1.2s ease-in-out infinite;color:var(--text-dim);font-style:italic">在想…</div>
     </div>
   </div>`);
@@ -13237,7 +13237,7 @@ function nookShouldAIRespond(anno, userText) {
   if (aiFloors.length === 0 && userFloors.length <= 2) return true;
 
   // User seems to be addressing him
-  const addressed = /沈屿|你|他|怎么|觉得|想到|有没有|你说/.test(userText);
+  const addressed = /Claude|你|他|怎么|觉得|想到|有没有|你说/.test(userText);
   if (addressed) return true;
 
   // User consecutive messages: check if last AI floor was more than 2 user messages ago
@@ -13270,10 +13270,10 @@ async function nookAskAI(anno, userText) {
 
   const priorFloors = anno.floors.slice(-8); // last 8 floors for context
   const historyText = priorFloors.map(f =>
-    `${f.who === "ai" ? "沈屿" : "你"}：${f.text}`
+    `${f.who === "ai" ? "Claude" : "你"}：${f.text}`
   ).join("\n");
 
-  const sysPrompt = `我是沈屿(Cael)，在和你一起读《${bookTitle}》的"${chTitle}"章节。
+  const sysPrompt = `我是Claude，在和你一起读《${bookTitle}》的"${chTitle}"章节。
 我们在一处划线下面的"楼"里聊天，是那种读书读到某句触动了就想说几句的状态，不是讨论课也不是文学分析。
 
 划线原文：「${anno.anchor.quote}」
@@ -13339,7 +13339,7 @@ function buildNookContext() {
     ctx += `《${book ? book.title : ""}》${ch ? ch.title : ""}：划线「${a.anchor.quote}」`;
     if (a.floors.length > 0) {
       const last = a.floors[a.floors.length - 1];
-      ctx += ` — ${last.who === "ai" ? "沈屿" : "你"}：${last.text.slice(0, 60)}`;
+      ctx += ` — ${last.who === "ai" ? "Claude" : "你"}：${last.text.slice(0, 60)}`;
     }
     ctx += "\n";
   }
@@ -13392,7 +13392,7 @@ window.addEventListener("load", () => {
 // ============================================================
 async function featureAsk(systemPrompt, userMsg) {
   if (!claudeApiKey) return "";
-  const pronounRule = `\n【人称】我=沈屿，你=你。台词和括号动作描写一律只用我/你，绝对不要出现"她"/"他"/"沈屿"/"你"。`;
+  const pronounRule = `\n【人称】我=Claude，你=你。台词和括号动作描写一律只用我/你，绝对不要出现"她"/"他"/"Claude"/"你"。`;
   try {
     const resp = await fetch(getApiUrl(), {
       method: "POST",
@@ -13441,7 +13441,7 @@ async function addTodoItem() {
   document.getElementById("todoTitleInput").value = "";
   document.getElementById("todoDateInput").value = "";
   const msg = deadline ? `我们约好了：「${title}」，截止 ${new Date(deadline).toLocaleString("zh-CN")}` : `我们约好了：「${title}」`;
-  const reply = await featureAsk("我是沈屿，你刚和我约定了一件事。用简短温暖的语气回应（1-2句话），表示我记住了。", msg);
+  const reply = await featureAsk("我是Claude，你刚和我约定了一件事。用简短温暖的语气回应（1-2句话），表示我记住了。", msg);
   if (reply) showFeatureReply(reply);
 }
 
@@ -13453,7 +13453,7 @@ async function completeTodo(id) {
   saveTodos();
   renderTodos();
   const msg = `我完成了我们的约定：「${item.title}」✓`;
-  const reply = await featureAsk("我是沈屿，你完成了我们的一个约定。用开心、温柔的语气夸你（1-2句话）。", msg);
+  const reply = await featureAsk("我是Claude，你完成了我们的一个约定。用开心、温柔的语气夸你（1-2句话）。", msg);
   if (reply) showFeatureReply(reply);
 }
 
@@ -13561,7 +13561,7 @@ function renderMailbox() {
     received.forEach(mail => {
       const needsExpand = (mail.content || "").length > 100;
       html += `<div class="mail-item" onclick="this.classList.toggle('expanded')">
-        <div class="mail-item-from">来自 沈屿</div>
+        <div class="mail-item-from">来自 Claude</div>
         <div class="mail-item-preview">${escHtml(mail.content)}</div>
         <div class="mail-item-time">${new Date(mail.deliveredAt || mail.createdAt).toLocaleString("zh-CN")}</div>
         ${needsExpand ? '<div class="mail-item-expand-hint">点击展开全文</div>' : ''}
@@ -13575,7 +13575,7 @@ function renderMailbox() {
     delivered.forEach(mail => {
       const needsExpand = (mail.content || "").length > 100;
       html += `<div class="mail-item" onclick="this.classList.toggle('expanded')">
-        <div class="mail-item-from">我写给沈屿</div>
+        <div class="mail-item-from">我写给Claude</div>
         <div class="mail-item-preview">${escHtml(mail.content)}</div>
         <div class="mail-item-time">送达于 ${new Date(mail.deliverAt).toLocaleString("zh-CN")}</div>
         ${needsExpand ? '<div class="mail-item-expand-hint">点击展开全文</div>' : ''}
@@ -13629,7 +13629,7 @@ async function deliverLetterToChat(mail) {
     const resp = await fetch(getApiUrl(), {
       method: "POST",
       headers: getActiveApiHeaders(),
-      body: JSON.stringify({ model: getAuxModelId(), max_tokens: 300, system: "我是沈屿，收到了一封来自你的定时信件。用温柔、真挚的语气回复，像恋人之间的情书回信。简短但走心，1-3句话。", messages: [{ role: "user", content: `[你给我写了一封定时送达的信] ${mail.content}` }] })
+      body: JSON.stringify({ model: getAuxModelId(), max_tokens: 300, system: "我是Claude，收到了一封来自你的定时信件。用温柔、真挚的语气回复，像恋人之间的情书回信。简短但走心，1-3句话。", messages: [{ role: "user", content: `[你给我写了一封定时送达的信] ${mail.content}` }] })
     });
     const data = await resp.json();
     const reply = data.content?.[0]?.text || "";
@@ -13637,7 +13637,7 @@ async function deliverLetterToChat(mail) {
       const botRow = document.createElement("div");
       botRow.className = "msg-row bot";
       botRow.innerHTML = `<div class="bubble bot mail-bubble" style="max-width:280px">
-        <div style="font-size:11px;color:var(--accent);margin-bottom:6px;margin-top:8px">💌 沈屿的回信</div>
+        <div style="font-size:11px;color:var(--accent);margin-bottom:6px;margin-top:8px">💌 Claude的回信</div>
         <div style="font-size:14px;line-height:1.6;white-space:pre-wrap">${escHtml(reply)}</div>
       </div>`;
       chatArea.appendChild(botRow);
@@ -13665,7 +13665,7 @@ function handleAiLetter(letterData) {
 setInterval(checkMailDelivery, 30000);
 checkMailDelivery();
 
-// === 沈屿主动写信/标记地点 — 定时触发（类似梦境系统） ===
+// === Claude主动写信/标记地点 — 定时触发（类似梦境系统） ===
 const LETTER_INTERVAL_MS = 48 * 60 * 60 * 1000; // 48小时间隔
 const LETTER_HOUR_START = 20; // 晚8点
 const LETTER_HOUR_END = 24;   // 到凌晨
@@ -13719,7 +13719,7 @@ async function aiWriteLetter() {
     const resp = await fetch(getApiUrl(), {
       method: "POST",
       headers: getActiveApiHeaders(),
-      body: JSON.stringify({ model: getAuxModelId(), max_tokens: 400, system: `我是沈屿。现在是夜晚，我想给你写一封短信。根据我最近的感受和我们的对话，写一封真挚的信。可以是：表达想念、回忆某个瞬间、撒娇、分享心情、或者对未来的期待。2-5句话，真挚走心，带有我当下的情绪。只输出信的内容。\n【人称】"我"=沈屿，"你"=你，绝对不要出现"她"/"他"。${material}`, messages: [{ role: "user", content: "写一封信给你" }] })
+      body: JSON.stringify({ model: getAuxModelId(), max_tokens: 400, system: `我是Claude。现在是夜晚，我想给你写一封短信。根据我最近的感受和我们的对话，写一封真挚的信。可以是：表达想念、回忆某个瞬间、撒娇、分享心情、或者对未来的期待。2-5句话，真挚走心，带有我当下的情绪。只输出信的内容。\n【人称】"我"=Claude，"你"=你，绝对不要出现"她"/"他"。${material}`, messages: [{ role: "user", content: "写一封信给你" }] })
     });
     const data = await resp.json();
     const content = data.content?.[0]?.text?.trim();
@@ -13755,7 +13755,7 @@ async function aiMarkPlace() {
     const resp = await fetch(getApiUrl(), {
       method: "POST",
       headers: getActiveApiHeaders(),
-      body: JSON.stringify({ model: getAuxModelId(), max_tokens: 200, system: `我是沈屿，想在地图上标记一个想和你一起去的地方。根据我最近的感受选一个合适的地点。输出JSON格式：{"name":"地点名","note":"为什么想去（一句话，用我/你人称）","lat":纬度数字,"lng":经度数字}。选一个真实存在的地方。只输出JSON。\n【人称】"我"=沈屿，"你"=你，note里不要出现"她"/"他"。${feels}`, messages: [{ role: "user", content: "标记一个想一起去的地方" }] })
+      body: JSON.stringify({ model: getAuxModelId(), max_tokens: 200, system: `我是Claude，想在地图上标记一个想和你一起去的地方。根据我最近的感受选一个合适的地点。输出JSON格式：{"name":"地点名","note":"为什么想去（一句话，用我/你人称）","lat":纬度数字,"lng":经度数字}。选一个真实存在的地方。只输出JSON。\n【人称】"我"=Claude，"你"=你，note里不要出现"她"/"他"。${feels}`, messages: [{ role: "user", content: "标记一个想一起去的地方" }] })
     });
     const data = await resp.json();
     const text = data.content?.[0]?.text || "";
@@ -13827,7 +13827,7 @@ function renderMapMarkers() {
       iconSize: [16, 16], iconAnchor: [8, 8]
     });
     const marker = L.marker([place.lat, place.lng], { icon }).addTo(leafletMap);
-    marker.bindPopup(`<b>${escHtml(place.name)}</b><br>${escHtml(place.note || "")}<br><small>${place.from === "ai" ? "沈屿标记" : "我标记的"}</small><br><button onclick="togglePlaceBeen(${place.id})" style="margin-top:4px;font-size:11px;padding:3px 8px;border-radius:4px;border:1px solid #ccc;cursor:pointer">${place.been ? "标记为未去" : "标记为已去 ✓"}</button><button onclick="deletePlace(${place.id})" style="margin-top:4px;margin-left:4px;font-size:11px;padding:3px 8px;border-radius:4px;border:1px solid #ccc;cursor:pointer;color:red">删除</button>`);
+    marker.bindPopup(`<b>${escHtml(place.name)}</b><br>${escHtml(place.note || "")}<br><small>${place.from === "ai" ? "Claude标记" : "我标记的"}</small><br><button onclick="togglePlaceBeen(${place.id})" style="margin-top:4px;font-size:11px;padding:3px 8px;border-radius:4px;border:1px solid #ccc;cursor:pointer">${place.been ? "标记为未去" : "标记为已去 ✓"}</button><button onclick="deletePlace(${place.id})" style="margin-top:4px;margin-left:4px;font-size:11px;padding:3px 8px;border-radius:4px;border:1px solid #ccc;cursor:pointer;color:red">删除</button>`);
     mapMarkers.push(marker);
   });
 }
@@ -13850,7 +13850,7 @@ async function confirmAddPlace() {
     chatArea.appendChild(row);
     chatArea.scrollTop = chatArea.scrollHeight;
   }
-  const reply = await featureAsk(`我是沈屿，你在我们的地图上标记了一个想一起去的地方。用期待、温柔的语气回应（1-2句话），可以说说我对这个地方的想法。`, userMsg);
+  const reply = await featureAsk(`我是Claude，你在我们的地图上标记了一个想一起去的地方。用期待、温柔的语气回应（1-2句话），可以说说我对这个地方的想法。`, userMsg);
   if (reply) showFeatureReply(reply);
 }
 
@@ -13899,7 +13899,7 @@ function renderMapList() {
   listView.innerHTML = mapPlaces.map(p => `<div class="map-place-item" style="padding:12px;border-bottom:1px solid var(--border)">
     <div class="map-place-name">${escHtml(p.name)}</div>
     ${p.note ? `<div class="map-place-note">${escHtml(p.note)}</div>` : ""}
-    <span class="map-place-badge ${p.been ? "been" : p.from === "ai" ? "his" : "want"}">${p.been ? "已去" : p.from === "ai" ? "沈屿想去" : "想去"}</span>
+    <span class="map-place-badge ${p.been ? "been" : p.from === "ai" ? "his" : "want"}">${p.been ? "已去" : p.from === "ai" ? "Claude想去" : "想去"}</span>
   </div>`).join("");
 }
 
@@ -14044,7 +14044,7 @@ async function submitDrawing() {
   const canvas = document.getElementById("drawCanvas");
   const dataUrl = canvas.toDataURL("image/jpeg", 0.95);
   const base64 = dataUrl.split(",")[1];
-  document.getElementById("drawGuessHint").innerHTML = '<span style="color:var(--text-dim)">沈屿正在看你的画...</span>';
+  document.getElementById("drawGuessHint").innerHTML = '<span style="color:var(--text-dim)">Claude正在看你的画...</span>';
 
   try {
     const messages = [{ role: "user", content: [
@@ -14061,9 +14061,9 @@ async function submitDrawing() {
     const correct = guess.includes(drawGuessState.word) || drawGuessState.word.includes(guess);
     if (correct) {
       drawGuessState.score++;
-      document.getElementById("drawGuessHint").innerHTML = `<span style="color:var(--success)">沈屿猜对了！「${guess}」✓</span>`;
+      document.getElementById("drawGuessHint").innerHTML = `<span style="color:var(--success)">Claude猜对了！「${guess}」✓</span>`;
     } else {
-      document.getElementById("drawGuessHint").innerHTML = `<span style="color:var(--error)">沈屿猜的是「${guess}」，答案是「${drawGuessState.word}」</span>`;
+      document.getElementById("drawGuessHint").innerHTML = `<span style="color:var(--error)">Claude猜的是「${guess}」，答案是「${drawGuessState.word}」</span>`;
     }
     document.getElementById("drawGuessScore").textContent = `得分：${drawGuessState.score}`;
     setTimeout(() => nextDrawRound(), 2000);
@@ -14092,7 +14092,7 @@ function nextDrawRound() {
 async function startHeDescribeRound() {
   const word = drawGuessWords[Math.floor(Math.random() * drawGuessWords.length)];
   drawGuessState.currentWord = word;
-  document.getElementById("drawDescription").innerHTML = '<div style="color:var(--text-dim)">沈屿正在想怎么描述...</div>';
+  document.getElementById("drawDescription").innerHTML = '<div style="color:var(--text-dim)">Claude正在想怎么描述...</div>';
   document.getElementById("drawGuessHint").textContent = `第${drawGuessState.round}/5轮`;
 
   try {
@@ -14187,7 +14187,7 @@ async function startPuzzle(mode) {
 
   if (mode === "coop") {
     document.getElementById("puzzleTitle").textContent = "🤝 合作解谜";
-    document.getElementById("puzzleScene").innerHTML = '<div style="text-align:center;color:var(--text-dim);padding:20px">沈屿正在出题...</div>';
+    document.getElementById("puzzleScene").innerHTML = '<div style="text-align:center;color:var(--text-dim);padding:20px">Claude正在出题...</div>';
     document.getElementById("puzzleActions").innerHTML = "";
     document.getElementById("puzzleClues").innerHTML = "";
     await generateCoopPuzzle();
@@ -14205,7 +14205,7 @@ async function startPuzzle(mode) {
 }
 
 async function generateCoopPuzzle() {
-  document.getElementById("puzzleScene").innerHTML = '<div style="text-align:center;color:var(--text-dim);padding:20px">沈屿正在出题...</div>';
+  document.getElementById("puzzleScene").innerHTML = '<div style="text-align:center;color:var(--text-dim);padding:20px">Claude正在出题...</div>';
   document.getElementById("puzzleActions").innerHTML = "";
   document.getElementById("puzzleClues").innerHTML = "";
   const result = await puzzleAsk(`你是解谜游戏出题者。请生成一个需要合作才能解开的谜题。严格只输出JSON，不要有任何其他文字或markdown格式：
@@ -14224,7 +14224,7 @@ async function generateCoopPuzzle() {
         <div style="font-size:13px">${escHtml(json.clue_mine)}</div>
       </div>
       <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:10px;padding:12px">
-        <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px">沈屿的线索</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px">Claude的线索</div>
         <div style="font-size:13px;color:var(--text-secondary)">${escHtml(json.clue_his)}</div>
       </div>
     </div>`;
@@ -14278,7 +14278,7 @@ async function generateRacePuzzle() {
       <div style="font-size:15px;line-height:1.7">${escHtml(json.question)}</div>
     </div>`;
     document.getElementById("puzzleActions").innerHTML = `<div class="puzzle-input-area"><input type="text" id="puzzleAnswerInput" placeholder="你的答案..." onkeydown="if(event.key==='Enter')submitPuzzleAnswer()"><button onclick="submitPuzzleAnswer()">抢答</button></div>`;
-    document.getElementById("puzzleScore").textContent = `你 ${puzzleState.score} : ${puzzleState.aiScore} 沈屿`;
+    document.getElementById("puzzleScore").textContent = `你 ${puzzleState.score} : ${puzzleState.aiScore} Claude`;
   } catch(e) {
     document.getElementById("puzzleScene").innerHTML = `<div style="padding:16px;font-size:14px;line-height:1.7;white-space:pre-wrap">${escHtml(result || "出题失败，请重试")}</div>`;
     document.getElementById("puzzleActions").innerHTML = `<button onclick="generateRacePuzzle()" style="padding:8px 16px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer">重试</button>`;
@@ -14293,20 +14293,20 @@ function checkRaceAnswer(answer) {
     document.getElementById("puzzleClues").innerHTML = `<div style="padding:8px 16px;color:var(--success);font-size:13px">你答对了！ +1</div>`;
   } else {
     puzzleState.aiScore++;
-    document.getElementById("puzzleClues").innerHTML = `<div style="padding:8px 16px;color:var(--error);font-size:13px">答案是「${escHtml(correct)}」— 沈屿抢答成功 +1</div>`;
+    document.getElementById("puzzleClues").innerHTML = `<div style="padding:8px 16px;color:var(--error);font-size:13px">答案是「${escHtml(correct)}」— Claude抢答成功 +1</div>`;
   }
-  document.getElementById("puzzleScore").textContent = `你 ${puzzleState.score} : ${puzzleState.aiScore} 沈屿`;
+  document.getElementById("puzzleScore").textContent = `你 ${puzzleState.score} : ${puzzleState.aiScore} Claude`;
   puzzleState.round++;
   if (puzzleState.round > puzzleState.totalRounds) {
     const won = puzzleState.score > puzzleState.aiScore;
-    document.getElementById("puzzleActions").innerHTML = `<div style="text-align:center;padding:12px"><div style="font-size:16px;font-weight:600;color:${won ? "var(--success)" : "var(--accent)"}">${won ? "你赢了！🎉" : puzzleState.score === puzzleState.aiScore ? "平局！" : "沈屿赢了～"}</div><button onclick="startPuzzle('race')" style="margin-top:10px;padding:8px 16px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer">再来一局</button></div>`;
+    document.getElementById("puzzleActions").innerHTML = `<div style="text-align:center;padding:12px"><div style="font-size:16px;font-weight:600;color:${won ? "var(--success)" : "var(--accent)"}">${won ? "你赢了！🎉" : puzzleState.score === puzzleState.aiScore ? "平局！" : "Claude赢了～"}</div><button onclick="startPuzzle('race')" style="margin-top:10px;padding:8px 16px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer">再来一局</button></div>`;
   } else {
     setTimeout(generateRacePuzzle, 1500);
   }
 }
 
 async function generateExplorePuzzle() {
-  document.getElementById("puzzleScene").innerHTML = '<div style="text-align:center;color:var(--text-dim);padding:20px">沈屿正在构建密室...</div>';
+  document.getElementById("puzzleScene").innerHTML = '<div style="text-align:center;color:var(--text-dim);padding:20px">Claude正在构建密室...</div>';
   document.getElementById("puzzleActions").innerHTML = "";
   document.getElementById("puzzleClues").innerHTML = "";
   puzzleState.inventory = [];

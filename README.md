@@ -80,6 +80,7 @@ Key 只写入本机 localStorage，不经过任何服务器。
 
 ## 关于这个仓库
 
+- 界面中的角色名 Claude 仅为**占位演示名称**，与 Anthropic 的 Claude 模型无关，本项目与 Anthropic 没有任何关联。
 - 原始版本中的**角色人设 prompt 已移除**，替换为通用助手提示词。本仓库交付的是「单文件架构 + 工程实现」，不含任何角色设定文本。
 - 截图中的对话内容为**演示数据**，用于展示界面。
 - 各版本中的 API Key 已替换为占位符 `YOUR_API_KEY_HERE`，自建代理地址已替换为 `your-proxy.example.com`。
